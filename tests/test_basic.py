@@ -938,6 +938,17 @@ def test_ascii_bytes_as_char(tmp_path, version):
         save_to_mat(file_path, {"x": np.array([b"\xe4"])}, version=version)
 
 
+@pytest.mark.parametrize("version", ["v7", "v7.3"])
+def test_fixed_width_char_keeps_width(tmp_path, version):
+    """NUL padded char arrays keep their width when saved again"""
+    file_path = tmp_path / "padded.mat"
+    mdict = {"x": np.array(["abc"], dtype="<U10"), "y": np.array(["ab", "c"])}
+    save_to_mat(file_path, mdict, version=version)
+    assert whosmat(file_path) == {"x": ((1, 10), "char"), "y": ((2, 2), "char")}
+    x = load_from_mat(file_path)["x"]
+    np.testing.assert_array_equal(x, mdict["x"], strict=True)
+
+
 def test_large_stream_position():
     from io import BytesIO
 
