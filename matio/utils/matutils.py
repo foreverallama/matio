@@ -89,6 +89,9 @@ def encode_char_arrays(arr):
         out = np.empty((len(flat), 0), dtype=np.uint16)
     else:
         out = encoded.view(np.uint16).reshape(len(flat), -1)
+    if arr.dtype.kind == "U" and out.shape[1] < arr.dtype.itemsize // 4:
+        # NumPy hides trailing NULs, keep the full width of fixed-width strings
+        out = np.pad(out, ((0, 0), (0, arr.dtype.itemsize // 4 - out.shape[1])))
     if not out.size or out.max() <= 127:
         out = out.astype(np.uint8)
     reshaped = out.reshape(arr.shape + (out.shape[1],), order="F")

@@ -66,12 +66,7 @@ def test_write_char(filename, version):
         np.testing.assert_array_equal(mload["f"], char_f, strict=True)
         np.testing.assert_array_equal(mload["g"], char_g, strict=True)
         np.testing.assert_array_equal(mload["h"], char_h, strict=True)
-        try:
-            np.testing.assert_array_equal(mload["i"], char_i, strict=True)
-        except AssertionError:
-            pytest.xfail(
-                "NumPy does not preserve trailing NULL characters in MATLAB char arrays"
-            )
+        np.testing.assert_array_equal(mload["i"], char_i, strict=True)
 
     finally:
         if os.path.exists(temp_file_path):
