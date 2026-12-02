@@ -1064,8 +1064,8 @@ class MatSubsystem:
             # v1 references have no class ID, it is in the object metadata
             class_id = self.get_object_metadata(object_ids[0])[0]
         else:
-            # Empty v1 object arrays do not save their class
-            return MatlabOpaque(tuple(dims), None, type_system)
+            # Empty v1 object arrays do not save their class, keep them raw
+            return metadata
         classname = self.get_classname(class_id)
         class_alias = self.get_class_alias(class_id)
 
